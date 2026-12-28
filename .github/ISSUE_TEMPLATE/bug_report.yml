@@ -1,0 +1,123 @@
+name: Bug report
+description: Report a problem with OpenVAC (installation, driver, audio path, or test tool)
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a problem.
+
+        **Safety first:** OpenVAC v1.0 is a test-signed development build. It does **not** load with Secure Boot enabled. Only test in a VM or a dedicated test machine — never disable Secure Boot or enable test signing on a daily-use computer.
+
+        Please do not include passwords, private keys, tokens, or personal data in this report.
+  - type: input
+    id: windows-version
+    attributes:
+      label: Windows version and build
+      description: Output of `winver` (for example Windows 11 24H2, build 26100.1742).
+      placeholder: "Windows 11 24H2, build 26100.xxxx"
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment
+      options:
+        - "Virtual machine"
+        - "Dedicated physical test machine"
+        - "Other / not sure"
+    validations:
+      required: true
+  - type: dropdown
+    id: signing
+    attributes:
+      label: Which build are you using?
+      options:
+        - "v1.0 release (x64, test-signed)"
+        - "Self-built test-signed package"
+        - "Other / not sure"
+    validations:
+      required: true
+  - type: dropdown
+    id: secure-boot
+    attributes:
+      label: Secure Boot state
+      description: Check with `Confirm-SecureBootUEFI` or msinfo32.
+      options:
+        - "Off"
+        - "On"
+        - "Not sure"
+    validations:
+      required: true
+  - type: dropdown
+    id: test-signing
+    attributes:
+      label: Test signing state
+      description: Output of `bcdedit /enum {current}` should contain `testsigning Yes`.
+      options:
+        - "On (testsigning Yes)"
+        - "Off (testsigning No or not present)"
+        - "Not sure"
+    validations:
+      required: true
+  - type: dropdown
+    id: cable
+    attributes:
+      label: Affected cable(s)
+      multiple: true
+      options:
+        - "Alpha"
+        - "Beta"
+        - "Charlie"
+        - "Delta"
+        - "All cables"
+        - "Installer/uninstaller"
+        - "Other"
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the problem, including any Device Manager error codes (for example Code 52), service errors, or test results.
+      placeholder: "Describe what went wrong..."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the exact steps, including installation method and reboot steps.
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      placeholder: "What did you expect to happen?"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and command output
+      description: |
+        Paste relevant output from `sc query OpenVACAlpha` (and the other services), `Get-PnpDevice -Class MEDIA`,
+        Device Manager problem codes, and `OpenVACLoopbackTest.exe` if applicable.
+        Do not include sensitive information.
+      render: text
+  - type: checkboxes
+    id: acknowledgements
+    attributes:
+      label: Acknowledgements
+      options:
+        - label: I tested this in a virtual machine or dedicated test machine.
+          required: true
+        - label: I understand that v1.0 is test-signed and does not load with Secure Boot enabled.
+          required: true
+        - label: I searched existing issues and did not find a duplicate.
+          required: true

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: OpenVAC documentation
+    url: https://github.com/afifmhmddzakip/vac#documentation
+    about: Installation, build, signing, architecture and FAQ.
+  - name: Security policy
+    url: https://github.com/afifmhmddzakip/vac/security/policy
+    about: Please report security vulnerabilities privately instead of opening a public issue.
+  - name: Releases
+    url: https://github.com/afifmhmddzakip/vac/releases
+    about: Download the latest test-signed package and read release notes.

@@ -1,0 +1,46 @@
+name: Feature request
+description: Suggest an idea or improvement for OpenVAC
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting an improvement. For large changes (new audio formats, ARM64, control panel, mixer features), describe the use case and constraints so the design can be discussed before implementation.
+
+        Please note that OpenVAC v1.0 is a test-signed development build and Microsoft signing for Secure Boot is tracked separately.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the use case or limitation you are hitting.
+      placeholder: "I'm trying to..."
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: What would you like OpenVAC to do?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Any workarounds or other approaches you have considered.
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Links, screenshots, audio tools involved, Windows version, or example workflows.
+  - type: checkboxes
+    id: acknowledgements
+    attributes:
+      label: Acknowledgements
+      options:
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
+        - label: This request is about open-source OpenVAC, not a request to bundle proprietary binaries.
+          required: true
