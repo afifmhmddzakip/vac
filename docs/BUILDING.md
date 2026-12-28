@@ -40,6 +40,7 @@ Intermediate objects, generated headers and stamped INFs are written under
 | `-SignPfx`, `-SignPassword`, `-CertFile` | none | Local test signing (PFX + password + public `.cer`) |
 | `-SkipCompile` | off | Reuse existing `.sys` files where present |
 | `-KeepObj` | off | Keep intermediate object files |
+| `-Pdb` | off | Emit `.pdb` symbol files next to each `.sys` (required for Microsoft submission) |
 
 INF validation uses `InfVerif` and `Inf2Cat`. Current INF targets are
 `NTamd64.10.0...17763` (x64, `Inf2Cat /os:10_X64`) and
@@ -86,10 +87,23 @@ relative to the repository).
 
 The resulting `.sys` files and catalogs are unsigned. This is the input for
 Microsoft attestation/WHQL signing — see [SIGNING.md](SIGNING.md). For a new
-submission, bump `-Version`, for example `-Version 1.0.0.1`. The current build
-script does not yet emit `.pdb` files; add linker debug information
-(`/DEBUG`, `/PDB:...`) before submitting a CAB to Partner Center, or produce
-PDBs in your release pipeline.
+submission, bump `-Version` (for example `-Version 1.0.1.0`) and add `-Pdb` to
+emit an `OpenVAC<Cable>.pdb` symbol file next to each driver.
+
+To produce a submission-ready folder with one subfolder per cable and
+`OpenVAC_v<Version>.cab`, run:
+
+```powershell
+# Unsigned build + PDB + CAB under dist\submission\OpenVAC_v1.0.1.0
+.\tools\make-submission.ps1 -Version 1.0.1.0
+
+# Build and EV-sign the CAB with a certificate in Cert:\CurrentUser\My
+.\tools\make-submission.ps1 -Version 1.0.1.0 -EvThumbprint <thumbprint>
+```
+
+The output contains `OpenVAC_v<Version>.cab`, an unsigned copy, the MakeCab
+`.ddf`, the staged driver folders (`.sys`, `.inf`, `.cat`, `.pdb`) and a
+`SUBMISSION-README.md` with the SHA-256 and next steps.
 
 ### Local test-signed package
 

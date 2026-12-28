@@ -235,7 +235,15 @@ required: LLVM `clang-cl`, MSVC `link.exe` (the kernel loader rejects
 certificate only.
 
 See [docs/BUILDING.md](docs/BUILDING.md) for the complete toolchain table,
-build options and output layout.
+build options and output layout. To prepare a Partner Center submission
+(version bump, PDB symbol files, per-cable staging and CAB), run:
+
+```powershell
+.\tools\make-submission.ps1 -Version 1.0.1.0
+```
+
+Add `-EvThumbprint <thumbprint>` to EV-sign the CAB once an EV code-signing
+certificate is available; see [docs/SIGNING.md](docs/SIGNING.md).
 
 ## Project layout
 
@@ -246,6 +254,7 @@ src\                         Driver source (C++/KMDF/PortCls)
 packaging\                   INF template, installer scripts, device helper source
 packaging\src\               OpenVACDeviceTool.cs
 tools\build.ps1              Build, validate, sign and package script
+tools\make-submission.ps1    Unsigned PDB build + CAB bundle for Microsoft submission
 tools\src\OpenVACLoopbackTest.cs
 LICENSE                      MIT license (retains AudioMirror notice)
 THIRD-PARTY-NOTICE.md        Upstream and third-party attribution

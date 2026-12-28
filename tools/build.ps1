@@ -45,7 +45,8 @@ param(
     [string]$SignPassword,
     [string]$CertFile,
     [switch]$SkipCompile,
-    [switch]$KeepObj
+    [switch]$KeepObj,
+    [switch]$Pdb
 )
 
 Set-StrictMode -Version Latest
@@ -193,6 +194,7 @@ foreach ($arch in $Architectures) {
         '/nologo', '/c', '/kernel', '/GS-', '/GR-', '/EHs-c-', '/Zc:threadSafeInit-',
         '/W3', '/utf-8'
     ) + $commonDefines
+    if ($Pdb) { $compileFlags += '/Z7' }
 
     $linkLibs = @(
         'WdfDriverEntry.lib', 'WdfLdr.lib', 'portcls.lib', 'ks.lib', 'ksguid.lib',
@@ -239,7 +241,16 @@ foreach ($arch in $Architectures) {
             Write-Host "[$arch/$cable] linking $sysBase.sys..."
             $linkArgs = @(
                 '/nologo', '/DRIVER', '/SUBSYSTEM:NATIVE', '/ENTRY:FxDriverEntry', '/NODEFAULTLIB',
-                "/OUT:$sysPath",
+                "/OUT:$sysPath"
+            )
+            if ($Pdb) {
+                # PDBs are required in Partner Center attestation/WHQL submissions
+                # for Microsoft's automated crash analysis. /PDBALTPATH keeps the
+                # symbol path portable instead of embedding a local build path.
+                $pdbPath = Join-Path $pkgDir "$sysBase.pdb"
+                $linkArgs += @('/DEBUG', "/PDB:$pdbPath", '/PDBALTPATH:%_PDB%')
+            }
+            $linkArgs += @(
                 "/LIBPATH:$wdkKmLib", "/LIBPATH:$wdfLib", "/LIBPATH:$sdkUmLib", "/LIBPATH:$sdkUcrtLib"
             ) + $objs + $linkLibs
             Invoke-Native -Exe $msvcLink -Arguments $linkArgs -What "link $arch/$cable" | Out-Null

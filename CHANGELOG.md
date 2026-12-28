@@ -7,11 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- `-Pdb` switch in `tools\build.ps1` to emit PDB symbol files next to each
+  driver (required for Microsoft Partner Center submissions).
+- `tools\make-submission.ps1` to build an unsigned x64 submission bundle with
+  PDBs, stage one folder per cable and create `OpenVAC_v<Version>.cab`, with
+  optional EV signing via `-EvThumbprint`.
+
 ### Planned
 
 - Microsoft attestation/WHQL-signed x64 package that loads with Secure Boot enabled
 - ARM64 build and VM testing
-- PDB generation and a submission CAB helper for Partner Center
 - GUI control panel (optional, community-driven)
 
 ## [1.0] - 2026-12-28

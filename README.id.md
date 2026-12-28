@@ -242,7 +242,15 @@ bawaan Windows. Jangan *commit* file `.pfx` atau password;
 `OpenVAC_LocalSigning.cer` di paket distribusi hanyalah sertifikat publik.
 
 Lihat [docs/BUILDING.md](docs/BUILDING.md) untuk tabel toolchain lengkap, opsi
-build, dan layout output.
+build, dan layout output. Untuk menyiapkan submission Partner Center (naikkan
+versi, PDB, staging per kabel, dan CAB), jalankan:
+
+```powershell
+.\tools\make-submission.ps1 -Version 1.0.1.0
+```
+
+Tambahkan `-EvThumbprint <thumbprint>` untuk EV-sign CAB setelah sertifikat
+*EV code-signing* tersedia; lihat [docs/SIGNING.md](docs/SIGNING.md).
 
 ## Struktur proyek
 
@@ -253,6 +261,7 @@ src\                         Sumber driver (C++/KMDF/PortCls)
 packaging\                   Template INF, skrip installer, sumber device helper
 packaging\src\               OpenVACDeviceTool.cs
 tools\build.ps1              Skrip build, validasi, signing, dan packaging
+tools\make-submission.ps1    Build PDB unsigned + bundle CAB untuk submission Microsoft
 tools\src\OpenVACLoopbackTest.cs
 LICENSE                      Lisensi MIT (tetap memuat notice AudioMirror)
 THIRD-PARTY-NOTICE.md        Atribusi upstream dan pihak ketiga

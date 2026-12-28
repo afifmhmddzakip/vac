@@ -88,23 +88,32 @@ Reference: [Driver Code Signing Requirements](https://learn.microsoft.com/en-us/
 
 ### 2. Build the unsigned package
 
-1. Bump the version for the submission (for example `-Version 1.0.0.1`).
-2. Build without local signing parameters:
+1. Bump the version for the submission (for example `-Version 1.0.1.0`) and
+   build unsigned packages with PDBs:
 
    ```powershell
-   .\tools\build.ps1 -Cables Alpha,Beta,Charlie,Delta -Architectures x64 -Version 1.0.0.1
+   .\tools\build.ps1 -Cables Alpha,Beta,Charlie,Delta -Architectures x64 -Version 1.0.1.0 -Pdb
    ```
 
-3. Produce **PDB symbol files** for each `.sys`. The current `build.ps1` links
-   without debug information; add `/DEBUG` and a `/PDB:<path>` option to the
-   linker step (or compile with debug info in your release pipeline) so each
-   driver package has `.sys`, `.inf`, `.cat` and `.pdb` ready.
-4. Confirm `InfVerif` and `Inf2Cat` pass without errors or warnings.
+   Confirm `InfVerif` and `Inf2Cat` pass without errors or warnings and that
+   each `x64\<Cable>\` folder contains `.sys`, `.inf`, `.cat` and `.pdb`.
 
 ### 3. Create and sign the submission CAB
 
-Partner Center accepts a `.cab` containing one subfolder per driver package; no
-files at the CAB root. A suitable staging layout is:
+The helper `tools\make-submission.ps1` builds the unsigned x64 packages with
+PDBs, stages one subfolder per cable (Alpha, Beta, Charlie, Delta) and creates
+`OpenVAC_v<Version>.cab` under `dist\submission\OpenVAC_v<Version>\`:
+
+```powershell
+# Unsigned bundle + CAB
+.\tools\make-submission.ps1 -Version 1.0.1.0
+
+# EV-sign the CAB with a certificate in Cert:\CurrentUser\My (EV token/HSM)
+.\tools\make-submission.ps1 -Version 1.0.1.0 -EvThumbprint <EV-cert-thumbprint>
+```
+
+If you need to sign or recreate the CAB manually, the CAB must contain one
+subfolder per driver package with no files at the CAB root, for example:
 
 ```text
 Alpha\OpenVACAlpha.inf
@@ -116,34 +125,12 @@ Charlie\...
 Delta\...
 ```
 
-Create a `.ddf` file for `makecab.exe`, for example:
-
-```ddf
-.OPTION EXPLICIT
-.Set CabinetFileCountThreshold=0
-.Set FolderFileCountThreshold=0
-.Set FolderSizeThreshold=0
-.Set MaxCabinetSize=0
-.Set MaxDiskFileCount=0
-.Set MaxDiskSize=0
-.Set CompressionType=MSZIP
-.Set Cabinet=on
-.Set Compress=on
-.Set CabinetNameTemplate=OpenVAC_v1.0.0.1.cab
-.Set DestinationDir=Alpha
-C:\OpenVAC\Submission\Alpha\OpenVACAlpha.inf
-C:\OpenVAC\Submission\Alpha\OpenVACAlpha.sys
-C:\OpenVAC\Submission\Alpha\OpenVACAlpha.pdb
-C:\OpenVAC\Submission\Alpha\openvacalpha.cat
-; Repeat DestinationDir/file entries for Beta, Charlie and Delta.
-```
-
-Build the CAB, then sign the CAB itself with the EV certificate (use the
-timestamp URL and key provider required by your CA):
+The generated `.ddf` in the submission folder can be passed to
+`makecab /f OpenVAC_v1.0.1.0.ddf`, and the CAB is signed with the EV
+certificate (use the timestamp URL and key provider required by your CA):
 
 ```cmd
-makecab /f OpenVAC.ddf
-signtool sign /fd sha256 /tr https://timestamp.digicert.com /td sha256 /sha1 <EV-cert-thumbprint> Disk1\OpenVAC_v1.0.0.1.cab
+signtool sign /fd sha256 /tr http://timestamp.digicert.com /td sha256 /sha1 <EV-cert-thumbprint> OpenVAC_v1.0.1.0.cab
 ```
 
 ### 4. Submit in Partner Center
