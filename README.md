@@ -1,5 +1,7 @@
 # OpenVAC
 
+> Languages: **English** | [Bahasa Indonesia](README.id.md)
+
 OpenVAC is an open-source virtual audio cable driver for Windows 10/11 (x64).
 It creates four independent cables — **Alpha**, **Beta**, **Charlie** and
 **Delta**. Audio played to a cable's playback endpoint is routed to that same
@@ -151,6 +153,7 @@ tools\build.ps1              Build, validate, sign and package script
 tools\src\OpenVACLoopbackTest.cs
 LICENSE                      MIT license (retains AudioMirror notice)
 THIRD-PARTY-NOTICE.md        Upstream and third-party attribution
+README.id.md                 Indonesian README
 dist\                        Generated packages (ignored by git)
 ```
 
