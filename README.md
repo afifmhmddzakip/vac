@@ -8,7 +8,7 @@ It creates four independent cables — **Alpha**, **Beta**, **Charlie** and
 cable's recording endpoint, and nowhere else.
 
 The driver is based on [AudioMirror](https://github.com/JannesP/AudioMirror)
-(MIT) and does not contain or redistribute VB-CABLE binaries.
+(MIT) and does not contain or redistribute another closed-source virtual audio cable driver binaries.
 
 ## Endpoints
 
