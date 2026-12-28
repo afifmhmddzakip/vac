@@ -1,0 +1,17 @@
+# Build intermediates and generated distribution packages
+build/
+dist/
+tools/src/*.exe
+
+# Local signing material — never commit private keys or passwords
+*.pfx
+*.pwd
+*.snk
+*.cer
+
+# OS / editor cruft
+Thumbs.db
+desktop.ini
+.vs/
+*.user
+*.suo
