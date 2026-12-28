@@ -9,7 +9,7 @@ kabel diteruskan ke endpoint *recording* kabel yang sama, dan tidak pernah
 muncul di kabel lain.
 
 Driver ini berbasis [AudioMirror](https://github.com/JannesP/AudioMirror)
-(MIT) dan tidak memuat atau mendistribusikan ulang binary VB-CABLE.
+(MIT) dan tidak memuat atau mendistribusikan ulang binary *virtual audio cable* lain
 
 ## Endpoint
 
