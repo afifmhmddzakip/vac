@@ -121,7 +121,7 @@ binary ARM64 belum dibangun maupun diuji.
 | Build | Penanda tangan | Secure Boot ON | Catatan |
 | --- | --- | --- | --- |
 | Rilis GitHub v1.0 | `CN=OpenVAC Local Test Signing` (*self-signed*) | **Tidak** — Device Manager Code 52 / error 577 | Perlu Secure Boot nonaktif + *test signing*; hanya VM/mesin uji khusus |
-| Build bertanda tangan Microsoft (nanti) | Microsoft Windows Hardware Compatibility Publisher (attestation atau WHQL) | **Ya** | Tanpa sertifikat tes lokal dan tanpa *test signing* |
+| Build bertanda tangan Microsoft (belum tersedia) | Microsoft Windows Hardware Compatibility Publisher (attestation atau WHQL) | **Ya** | Memerlukan sertifikat EV *code signing* berbayar dan akun Partner Center Hardware Developer Program |
 
 Cara kerja paket *test-signed* saat ini:
 
@@ -134,12 +134,14 @@ Cara kerja paket *test-signed* saat ini:
   Boot nonaktif). Ini tidak cocok untuk mesin pengguna biasa dengan Secure
   Boot aktif.
 
-Untuk distribusi publik ke mesin Secure Boot, driver harus ditandatangani
-Microsoft lewat Partner Center (*attestation signing* untuk pengujian/pre-release,
-atau sertifikasi WHCP/HLK untuk produksi). Lihat
-[docs/SIGNING.md](docs/SIGNING.md) untuk langkah-langkahnya. Uji hanya di mesin
-virtual atau mesin uji khusus; jangan memasang driver *test-signed* di host
-yang dipakai sehari-hari.
+Rilis publik saat ini hanya *test-signed*; proyek belum menyediakan build
+bertanda tangan Microsoft. Untuk distribusi ke mesin Secure Boot, driver harus
+ditandatangani Microsoft lewat Partner Center (*attestation signing* untuk
+pengujian/pre-release, atau sertifikasi WHCP/HLK untuk produksi), yang
+memerlukan sertifikat EV *code signing* berbayar dan akun Hardware Developer
+Program. [docs/SIGNING.md](docs/SIGNING.md) menjelaskan proses tersebut
+sebagai referensi teknis. Uji hanya di mesin virtual atau mesin uji khusus;
+jangan memasang driver *test-signed* di host yang dipakai sehari-hari.
 
 ## FAQ
 
@@ -150,7 +152,7 @@ mesin Secure Boot (Device Manager Code 52 atau error 577 /
 `STATUS_INVALID_IMAGE_HASH`), sehingga layanan tidak berjalan dan endpoint VAC
 tidak muncul. Hanya memercayai `OpenVAC_LocalSigning.cer` tidak cukup. Pengguna
 Secure Boot memerlukan build bertanda tangan Microsoft (attestation/WHQL);
-lihat [docs/SIGNING.md](docs/SIGNING.md).
+proyek belum menyediakannya saat ini. Lihat [docs/SIGNING.md](docs/SIGNING.md).
 
 ### Apakah OpenVAC repackaging VB-CABLE?
 

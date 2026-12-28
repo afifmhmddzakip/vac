@@ -115,7 +115,7 @@ target, but ARM64 binaries have not been built or tested yet.
 | Build | Signer | Secure Boot ON | Notes |
 | --- | --- | --- | --- |
 | v1.0 GitHub release | `CN=OpenVAC Local Test Signing` (self-signed) | **No** — Device Manager Code 52 / error 577 | Needs Secure Boot off + test signing enabled; VM/dedicated test machine only |
-| Future Microsoft-signed build | Microsoft Windows Hardware Compatibility Publisher (attestation or WHQL) | **Yes** | No local test certificate or test signing needed |
+| Microsoft-signed build (not currently offered) | Microsoft Windows Hardware Compatibility Publisher (attestation or WHQL) | **Yes** | Requires a paid EV code-signing certificate and a Partner Center Hardware Developer Program account |
 
 How the current test-signed package works:
 
@@ -129,12 +129,14 @@ How the current test-signed package works:
   Boot disabled). This is not suitable for ordinary end-user machines with
   Secure Boot enabled.
 
-For public distribution to Secure Boot machines, the driver must be signed by
-Microsoft through Partner Center (attestation signing for testing/pre-release,
-or WHCP/HLK certification for production). See
-[docs/SIGNING.md](docs/SIGNING.md) for the step-by-step path. Only test in a
-virtual machine or a dedicated test machine; do not install test-signed
-drivers on a daily-use host.
+Public releases are test-signed only; the project does not currently offer a
+Microsoft-signed build. For distribution to Secure Boot machines the driver
+would have to be signed by Microsoft through Partner Center (attestation
+signing for testing/pre-release, or WHCP/HLK certification for production),
+which requires a paid EV code-signing certificate and a Hardware Developer
+Program account. [docs/SIGNING.md](docs/SIGNING.md) describes that process as
+a technical reference. Only test in a virtual machine or a dedicated test
+machine; do not install test-signed drivers on a daily-use host.
 
 ## FAQ
 
@@ -144,8 +146,9 @@ Not the v1.0 test-signed release. Windows rejects its kernel driver on a
 Secure Boot machine (Device Manager Code 52 or error 577 /
 `STATUS_INVALID_IMAGE_HASH`), so the services do not start and the VAC
 endpoints do not appear. Trusting `OpenVAC_LocalSigning.cer` alone is not
-enough. A Microsoft-signed build (attestation/WHQL) is required for Secure
-Boot users; see [docs/SIGNING.md](docs/SIGNING.md).
+enough. Secure Boot users would need a Microsoft-signed build
+(attestation/WHQL); the project does not currently ship one. See
+[docs/SIGNING.md](docs/SIGNING.md) for details.
 
 ### Is OpenVAC a repackaged VB-CABLE?
 

@@ -1,8 +1,15 @@
 # Signing and Secure Boot
 
 OpenVAC v1.0 is a **test-signed development build**. This document explains what
-that means, why Secure Boot rejects it, and how to obtain a Microsoft-signed
-build for Secure Boot users.
+that means, why Secure Boot rejects it, and how a Microsoft-signed build can be
+obtained for Secure Boot users.
+
+> [!NOTE]
+> OpenVAC currently ships test-signed builds only. Microsoft signing is not
+> currently planned because it requires a paid EV code-signing certificate and
+> a Microsoft Partner Center Hardware Developer Program account. This guide and
+> the `tools\make-submission.ps1` helper are kept as technical references for
+> maintainers or forks who want to pursue signing.
 
 ## Current status (v1.0)
 

@@ -17,9 +17,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Planned
 
-- Microsoft attestation/WHQL-signed x64 package that loads with Secure Boot enabled
 - ARM64 build and VM testing
 - GUI control panel (optional, community-driven)
+
+### Not currently planned
+
+- Microsoft attestation/WHQL-signed x64 package for Secure Boot. It requires
+  a paid EV code-signing certificate and a Microsoft Partner Center Hardware
+  Developer Program account, so releases remain test-signed for now. The PDB
+  and submission tooling is kept in case signing is pursued later.
 
 ## [1.0] - 2026-12-28
 
